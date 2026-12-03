@@ -1,0 +1,135 @@
+/* ==========================================================
+   Theme — Rotaract Club of SRCAS
+   "Royal Navy & Gold" — fast version
+   - One dark navy + gold theme across the whole site
+   - Bright, readable text on navy
+   - Card hovers, gold glow buttons, polished mobile menu
+   - No fade-in delays: every section shows the moment the page opens
+   Loaded after each page's own <style>, so these values win.
+   ========================================================== */
+
+/* ---------- 1. Royal Navy & Gold colours ---------- */
+:root{
+  --black:#070d1c; --ink:#0f1a33; --violet-deep:#1a2a4f; --violet-mid:#2c4373;
+  --violet-accent:#c9a227; --violet-bright:#e8c26a; --lilac:#e4e9f5; --paper:#f8f4ea;
+  --gear-line: rgba(232,194,106,0.25);
+  --bg-rgb:7,13,28; --deep-rgb:26,42,79; --accent-rgb:201,162,39; --bright-rgb:232,194,106; --foot-rgb:6,10,22;
+  /* muted text — kept bright so it is easy to read on navy */
+  --m1:#dde2ee; --m2:#d2d9e7; --m3:#bfc8db; --m4:#aeb9d0; --m5:#9eaac4; --m6:#8d9ab7;
+  --navy:#070d1c; --navy-2:#0f1a33; --gold:#c9a227; --gold-light:#e8c26a;
+  color-scheme: dark;
+}
+body{ background:var(--black); color:var(--paper); }
+nav{ background:rgba(7,13,28,0.92) !important; box-shadow:0 1px 0 rgba(232,194,106,0.22); }
+footer{ background:var(--navy) !important; }
+
+/* ---------- 3. Readable small text ---------- */
+body{ -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
+.eyebrow{ font-size:0.78rem !important; font-weight:600; }
+.stat-hint, .form-note, .auth-note, .podium-points,
+.field label, .modal-box label, .modal-box .whats-in-it,
+.payment-chip, .president-card .sign small{ font-size:0.86rem !important; }
+.event-info small, .member-label small, .course-info small,
+.bulletin-info small, .modal-box .group-label{ font-size:0.82rem !important; }
+.member-info small{ font-size:0.74rem !important; }
+.member-info b{ font-size:0.8rem !important; }
+.foot-bottom{ font-size:0.86rem !important; color:var(--m5) !important; }
+.footer-box .contact-line{ color:var(--m2) !important; }
+nav ul{ font-size:0.92rem !important; }
+p{ line-height:1.7; }
+
+/* ---------- 4. Card hover animations ---------- */
+.event-card, .member-card, .course-card, .award-card, .value-card, .tier-card,
+.alloc-card, .trust-card, .president-card, .game-card, .bulletin-card, .stat-card{
+  transition: transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s ease, border-color .35s ease !important;
+  will-change: transform;
+}
+.event-card img, .member-card img, .course-card img, .award-card img, .bulletin-card img, .game-card img{
+  transition: transform .7s cubic-bezier(.2,.8,.2,1), filter .5s ease;
+}
+.event-card:hover, .member-card:hover, .course-card:hover, .award-card:hover, .value-card:hover, .tier-card:hover,
+.alloc-card:hover, .trust-card:hover, .president-card:hover, .game-card:hover, .bulletin-card:hover, .stat-card:hover{
+  transform: translateY(-6px) !important;
+  border-color: rgba(var(--accent-rgb),0.7) !important;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.45), 0 0 0 1px rgba(var(--accent-rgb),0.35), 0 0 28px rgba(var(--accent-rgb),0.18) !important;
+}
+.event-card:hover img, .member-card:hover img, .course-card:hover img,
+.award-card:hover img, .bulletin-card:hover img, .game-card:hover img{ transform: scale(1.04); }
+:is(.event-card,.member-card,.course-card,.award-card,.bulletin-card,.game-card){ overflow:hidden; }
+
+/* ---------- 5. Gold glow on important buttons ---------- */
+.btn-solid, .form-btn, button[type="submit"].btn{
+  position:relative; overflow:hidden;
+  background: linear-gradient(135deg, #c9a227 0%, #e3bf5f 50%, #b08d3c 100%) !important;
+  color:#1a1407 !important; font-weight:700;
+  box-shadow: 0 0 0 1px rgba(201,162,39,0.45), 0 6px 18px rgba(201,162,39,0.28);
+  transition: transform .25s ease, box-shadow .3s ease !important;
+}
+.btn-solid::after, .form-btn::after{
+  content:""; position:absolute; top:0; bottom:0; left:-60%; width:40%;
+  background:linear-gradient(100deg, transparent, rgba(255,255,255,0.55), transparent);
+  transform:skewX(-20deg); transition:left .7s ease; pointer-events:none;
+}
+.btn-solid:hover, .form-btn:hover, button[type="submit"].btn:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 1px rgba(232,194,106,0.8), 0 10px 26px rgba(201,162,39,0.38), 0 0 32px rgba(232,194,106,0.45);
+}
+.btn-solid:hover::after, .form-btn:hover::after{ left:120%; }
+.btn-outline:hover{ box-shadow: 0 0 22px rgba(var(--accent-rgb),0.3); }
+
+/* ---------- 6. Smooth scrolling (content shows instantly, no fade-in delay) ---------- */
+html{ scroll-behavior:smooth; scroll-padding-top:90px; }
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  .event-card, .member-card, .course-card, .award-card, .value-card, .tier-card,
+  .alloc-card, .trust-card, .president-card, .game-card, .bulletin-card, .stat-card,
+  .btn-solid, .form-btn{ transition:none !important; }
+}
+
+/* ---------- 7. Current page in the menu ---------- */
+nav ul a.is-current{ color:var(--gold-light) !important; }
+
+/* ---------- 8. Polished mobile menu ---------- */
+@media (max-width:860px){
+  nav{ padding:0.9rem 5% !important; }
+  .nav-toggle{
+    display:flex !important; width:44px; height:44px; align-items:center; justify-content:center;
+    border:1px solid rgba(232,194,106,0.4) !important; border-radius:12px; gap:5px !important;
+    background:rgba(255,255,255,0.03) !important; transition:background .25s, border-color .25s;
+  }
+  .nav-toggle:hover{ background:rgba(232,194,106,0.1) !important; }
+  .nav-toggle span{ width:20px !important; height:2px; background:var(--gold-light) !important;
+    transition: transform .35s cubic-bezier(.2,.8,.2,1), opacity .25s; transform-origin:center; }
+  .nav-toggle.is-open span:nth-child(1){ transform: translateY(7px) rotate(45deg); }
+  .nav-toggle.is-open span:nth-child(2){ opacity:0; transform:scaleX(0.2); }
+  .nav-toggle.is-open span:nth-child(3){ transform: translateY(-7px) rotate(-45deg); }
+
+  nav ul{
+    display:flex !important; position:absolute; top:calc(100% + 10px) !important; left:4% !important; right:4% !important;
+    flex-direction:column; gap:0;
+    background:rgba(9,16,34,0.96) !important;
+    backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+    border:1px solid rgba(232,194,106,0.3) !important; border-radius:18px;
+    padding:0 !important; overflow:hidden;
+    box-shadow:0 24px 60px rgba(0,0,0,0.45);
+    opacity:0; visibility:hidden; transform:translateY(-10px) scale(0.98); transform-origin:top center;
+    transition: opacity .3s ease, transform .35s cubic-bezier(.2,.8,.2,1), visibility 0s linear .35s;
+  }
+  nav ul.open{ opacity:1; visibility:visible; transform:none;
+    transition: opacity .3s ease, transform .35s cubic-bezier(.2,.8,.2,1), visibility 0s; }
+  nav ul li{ padding:0 !important; border-top:1px solid rgba(232,194,106,0.12) !important;
+    opacity:0; transform:translateX(-8px); transition: opacity .3s ease, transform .3s ease; }
+  nav ul li:first-child{ border-top:none !important; }
+  nav ul.open li{ opacity:1; transform:none; }
+  nav ul.open li:nth-child(1){transition-delay:.04s} nav ul.open li:nth-child(2){transition-delay:.08s}
+  nav ul.open li:nth-child(3){transition-delay:.12s} nav ul.open li:nth-child(4){transition-delay:.16s}
+  nav ul.open li:nth-child(5){transition-delay:.2s}  nav ul.open li:nth-child(6){transition-delay:.24s}
+  nav ul.open li:nth-child(7){transition-delay:.28s} nav ul.open li:nth-child(8){transition-delay:.32s}
+  nav ul a{ display:flex; align-items:center; justify-content:space-between; padding:0.95rem 1.4rem;
+    font-size:1rem; letter-spacing:0.04em; color:#f6f1e4; }
+  nav ul a::after{ content:"›"; color:rgba(232,194,106,0.7); font-size:1.2rem; }
+  nav ul a.is-current{ background:linear-gradient(90deg,rgba(232,194,106,0.14),transparent 70%); box-shadow:inset 3px 0 0 #e8c26a; }
+  .nav-backdrop{ position:fixed; inset:0; z-index:40; background:rgba(4,8,18,0.45);
+    opacity:0; visibility:hidden; transition:opacity .3s, visibility 0s linear .3s; }
+  .nav-backdrop.show{ opacity:1; visibility:visible; transition:opacity .3s, visibility 0s; }
+}

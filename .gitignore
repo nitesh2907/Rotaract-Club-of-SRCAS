@@ -1,0 +1,6 @@
+*.zip
+*.mp4
+_backup*/
+_original-images/
+_to_delete/
+Claude outputs/
